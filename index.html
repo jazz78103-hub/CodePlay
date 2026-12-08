@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CodePlay is a live HTML, CSS and JavaScript playground.">
+<title>CodePlay – Live Online Code Editor</title>
+<link rel="icon" href="assets/codeplay.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+<script defer src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"
+  integrity="sha384-uTYyvsSSUZeaPhb5RbKlQa0zY/WpX/QHfvg2mczXyBQOpkWPEDy9lczyp+w7SKXu" crossorigin="anonymous"></script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img src="assets/codeplay.svg" alt="" width="35" height="35">Code<span>Play</span></a>
+  <span class="top-divider"></span>
+  <button id="projects" title="Manage projects"><i data-lucide="folder-open"></i><span id="project-name"></span><i data-lucide="chevron-down"></i></button>
+  <div class="top-actions">
+    <button id="templates" aria-label="Starter templates" title="Starter templates"><i data-lucide="layout-template"></i><span>Templates</span></button>
+    <button id="import" title="Import files" aria-label="Import files"><i data-lucide="upload"></i><span>Import</span></button>
+    <button id="download" title="Download ZIP" aria-label="Export project as ZIP"><i data-lucide="download"></i><span>Export</span></button>
+    <span class="top-divider"></span>
+    <button id="theme" class="icon-button" title="Toggle theme" aria-label="Toggle theme"><i data-lucide="sun"></i></button>
+    <button id="settings" class="icon-button" title="Settings and shortcuts" aria-label="Settings and shortcuts"><i data-lucide="settings"></i></button>
+  </div>
+</header>
+<main>
+  <div class="workspace-header">
+    <div><p class="eyebrow"><i data-lucide="terminal"></i> YOUR BROWSER PLAYGROUND</p><h1>Workspace</h1><p class="subtitle">Write, run, and experiment with HTML, CSS, and JavaScript.</p></div>
+    <div class="run-actions"><label class="switch-label"><input id="auto" type="checkbox"><span class="switch"></span>Auto-run</label><button id="run" class="primary"><i data-lucide="play"></i>Run Code <kbd>Ctrl ↵</kbd></button></div>
+  </div>
+  <div class="workspace" id="workspace">
+    <section class="panel editor-panel" id="editor-panel" aria-label="Code editor">
+      <div class="panel-heading"><h2><i data-lucide="code-2"></i> Editor</h2><div class="tools">
+        <button id="format" title="Format code" aria-label="Format code"><i data-lucide="align-left"></i></button>
+        <button id="copy" title="Copy current file" aria-label="Copy current file"><i data-lucide="copy"></i></button>
+        <button id="reset" title="Reset project code" aria-label="Reset project code"><i data-lucide="rotate-ccw"></i></button>
+      </div></div>
+      <div class="file-tabs" role="tablist" aria-label="Source files">
+        <button role="tab" data-lang="html" id="tab-html" aria-controls="editor-body"><i data-lucide="file-code-2"></i>index.html</button>
+        <button role="tab" data-lang="css" id="tab-css" aria-controls="editor-body"><i data-lucide="hash"></i>style.css</button>
+        <button role="tab" data-lang="javascript" id="tab-javascript" aria-controls="editor-body"><i data-lucide="braces"></i>script.js</button>
+      </div>
+      <div id="editor-body" class="editor-body" role="tabpanel"><textarea id="fallback" aria-label="Source code" spellcheck="false" autocapitalize="off"></textarea><div id="monaco" hidden></div></div>
+      <div class="panel-footer"><span id="language"></span><span id="position">Ln 1, Col 1</span><span>UTF-8</span></div>
+    </section>
+    <div id="splitter" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Editor width" aria-controls="editor-panel" aria-valuemin="30" aria-valuemax="70"></div>
+    <div class="right-panel" id="right-panel">
+      <section id="preview-panel" class="panel preview-panel" aria-label="Live preview">
+        <div class="panel-heading"><h2><i data-lucide="eye"></i> Preview</h2><div class="tools">
+          <div class="devices" role="group" aria-label="Preview size">
+            <button data-device="desktop" aria-label="Desktop preview" title="Desktop preview"><i data-lucide="monitor"></i></button>
+            <button data-device="tablet" aria-label="Tablet preview" title="Tablet preview"><i data-lucide="tablet"></i></button>
+            <button data-device="mobile" aria-label="Mobile preview" title="Mobile preview"><i data-lucide="smartphone"></i></button>
+          </div>
+          <button id="fullscreen" title="Toggle full-screen preview" aria-label="Toggle full-screen preview" aria-pressed="false"><i data-lucide="maximize-2"></i></button>
+        </div></div>
+        <div class="address"><span class="traffic" aria-hidden="true"><b></b><b></b><b></b></span><span class="url"><i data-lucide="globe"></i> preview.codeplay.local</span><span class="live"><b></b><span id="preview-status">Live</span></span></div>
+        <div id="viewport" class="viewport"></div>
+      </section>
+      <div id="console-splitter" role="separator" tabindex="0" aria-orientation="horizontal" aria-label="Console height" aria-controls="console-panel"></div>
+      <section id="console-panel" class="panel console-panel" aria-label="Console">
+        <div class="panel-heading"><h2><i data-lucide="terminal"></i> Console <span id="error-count" hidden></span></h2><div class="tools">
+          <button id="clear"><i data-lucide="trash-2"></i> Clear</button>
+          <button id="toggle-console" aria-label="Collapse console" title="Collapse console" aria-controls="console-log" aria-expanded="true"><i data-lucide="chevron-down"></i></button>
+        </div></div>
+        <div id="console-log" role="log" aria-live="polite" aria-label="Preview messages" tabindex="0"></div>
+      </section>
+    </div>
+  </div>
+  <footer><span id="save-status" role="status"><i data-lucide="circle-check"></i><span>Saved locally</span></span><button id="shortcuts"><i data-lucide="keyboard"></i> Keyboard shortcuts</button></footer>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-heading"><h2 id="dialog-title"></h2><button id="close-dialog" aria-label="Close dialog" title="Close dialog"><i data-lucide="x"></i></button></div><div id="dialog-body"></div></dialog>
+<input id="files" type="file" accept=".html,.htm,.css,.js" multiple hidden>
+<div id="notice" role="status" hidden></div>
+</body>
+</html>

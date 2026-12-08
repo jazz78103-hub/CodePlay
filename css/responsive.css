@@ -1,0 +1,132 @@
+@media(max-width:1050px) {
+  .top,main {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .top-actions {
+    gap: 2px;
+  }
+  .top {
+    gap: 9px;
+  }
+  .top-actions .top-divider {
+    margin: 0 3px;
+  }
+}
+
+@media (min-width: 781px) and (max-height: 850px) {
+  main {
+    padding-top: 16px;
+  }
+  .workspace-header {
+    margin-bottom: 12px;
+  }
+}
+
+@media(max-width:780px) {
+  .workspace {
+    display: flex;
+    flex-direction: column;
+    flex: none;
+    gap: 12px;
+  }
+  .editor-panel {
+    height: 430px;
+  }
+  .right-panel {
+    height: clamp(400px, 68dvh, 540px);
+  }
+  #splitter {
+    display: none;
+  }
+  .top-actions button span {
+    display: none;
+  }
+  .top-actions button {
+    padding: 7px;
+  }
+  .workspace-header {
+    align-items: start;
+  }
+  .run-actions {
+    align-self: end;
+  }
+}
+
+@media(max-width:500px) {
+  .top {
+    height: auto;
+    min-height: 60px;
+    flex-wrap: wrap;
+    padding: 9px 10px;
+    gap: 7px;
+  }
+  .top>.top-divider,.top-actions .top-divider {
+    display: none;
+  }
+  .brand {
+    font-size: 16px;
+  }
+  .brand img {
+    width: 27px;
+    height: 27px;
+    margin-right: 5px;
+  }
+  #project-name {
+    max-width: 78px;
+  }
+  .top #projects {
+    padding: 5px;
+    gap: 4px;
+    font-size: 11px;
+  }
+  .top #projects svg {
+    width: 13px;
+    height: 13px;
+  }
+  .top-actions {
+    margin-left: auto;
+  }
+  .top-actions button {
+    padding: 5px;
+  }
+  .top-actions svg {
+    width: 14px;
+    height: 14px;
+  }
+  main {
+    padding: 20px 10px 0;
+  }
+  .workspace-header {
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .run-actions {
+    align-self: stretch;
+    justify-content: space-between;
+  }
+  h1 {
+    font-size: 27px;
+  }
+  .subtitle {
+    font-size: 12px;
+  }
+  .file-tabs button {
+    padding: 8px 7px;
+    font-size: 11px;
+    gap: 4px;
+  }
+  .editor-panel {
+    height: 385px;
+  }
+  .primary kbd {
+    display: none;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    transition: none!important;
+  }
+}
